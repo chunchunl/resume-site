@@ -7,6 +7,9 @@ import { formatNumber, formatRatio } from '../../../lib/format';
 import type { Facts } from '../../facts';
 import type { CaseContent } from '../types';
 
+/** 首頁與案例列表共用的簡介。 */
+export const ragSummary = '運用檢索增強生成，支援以自然語言查詢個人工作筆記。';
+
 /** 產生個人 AI 知識平台的案例內容。 */
 export function buildCase(facts: Facts): CaseContent {
   const { rag } = facts;
@@ -18,9 +21,9 @@ export function buildCase(facts: Facts): CaseContent {
     slug: 'personal-rag-knowledge-platform',
     lang: 'zh-TW',
     // TODO: 取得可公開的產品名稱與延遲實測資料後，再補充案例。
-    order: 1,
+    order: 4,
     title: '個人 AI 知識平台（RAG）',
-    summary: '我的個人知識庫，收集工作上容易忘記的專案決策、會議結論與技術細節，可隨時以自然語言提問查詢；僅限本人使用。',
+    summary: ragSummary,
     period: '2026-07 至今',
     role: '個人專案；問題定義、方案取捨、驗收',
     tech: ['Cloudflare Workers AI', 'Vectorize', 'D1', 'R2', 'LINE Messaging API', 'Cloudflare Access'],

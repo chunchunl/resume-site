@@ -22,7 +22,7 @@ export function buildCase(facts: Facts): CaseContent {
   return {
     slug: 'member-milestone-rewards',
     lang: 'zh-TW',
-    order: 3,
+    order: 2,
     title: '會員運動里程碑獎勵系統',
     summary: `會員每累積 ${milestone}運動可獲得紀念 T 恤；系統自動追蹤進度、通知會員登記尺寸、產生店舖訂購名單，並處理領取與轉店。`,
     period: '2026-09 至今',

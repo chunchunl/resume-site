@@ -31,6 +31,7 @@ describe('facts', () => {
       expect(ratio.passed).toBeLessThanOrEqual(ratio.total);
     }
 
+    expect(['testing', 'launched']).toContain(facts.eventPlatform.status);
     expect(['testing', 'launched']).toContain(facts.rewardSystem.status);
   });
 

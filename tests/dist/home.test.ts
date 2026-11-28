@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { facts } from '../../src/data/facts';
 import { buildHome } from '../../src/data/home';
 import { site } from '../../src/data/site';
-import { formatNumber, formatRatio } from '../../src/lib/format';
+import { formatNumber } from '../../src/lib/format';
 import { buildPersonJsonLd, buildWebSiteJsonLd } from '../../src/lib/seo';
 import { rewardStatusLabel } from '../../src/lib/status';
 import { listHtmlFiles, normalizeText, readDist } from './helpers';
@@ -48,7 +48,7 @@ describe('dist 首頁', () => {
     expect(hero.find('h1')).toHaveLength(1);
     expect(normalizeText(hero.text())).toContain(site.jobTitle);
     expect(normalizeText(hero.text())).toContain(site.tagline);
-    expect(normalizeText(hero.find('.hero__intro').text())).toContain('個人 AI 知識平台（RAG）');
+    expect(normalizeText(hero.find('.hero__intro').text())).toBe(buildHome(facts, site).hero.intro);
     const download = hero.find('.hero__actions a.button[href="/resume.pdf"][download]');
     expect(download).toHaveLength(1);
     expect(normalizeText(download.text())).toBe('下載 PDF 履歷');
@@ -77,7 +77,7 @@ describe('dist 首頁', () => {
       .map((element) => $(element).attr('href'));
 
     expect(links).toHaveLength(3);
-    expect(links[0]).toBe('/work/personal-rag-knowledge-platform/');
+    expect(links[0]).toBe('/work/event-ticketing-platform/');
     expect(links).toEqual(buildHome(facts, site).cases.map((card) => card.href));
   });
 
@@ -89,9 +89,11 @@ describe('dist 首頁', () => {
     expect(text).toContain(`${formatNumber(facts.eventPlatform.loadTestRequests)} 個請求`);
     expect(text).toContain(`修正 ${formatNumber(facts.eventPlatform.e2eIssuesFixed)} 個`);
     expect(text).toContain(`每累積 ${formatNumber(facts.rewardSystem.milestoneVisits)} 次`);
-    expect(text).toContain(`${formatNumber(facts.rag.indexedChunks)} 個`);
-    expect(text).toContain(formatRatio(facts.rag.evalBefore, 'zh-TW'));
-    expect(text).toContain(formatRatio(facts.rag.evalAfter, 'zh-TW'));
+    expect(text).toContain(`前 ${formatNumber(facts.inventory.alignmentMeetings)} 場`);
+    expect(text).toContain(`${formatNumber(facts.inventory.gapItems)} 項落差`);
+    expect(text).toContain('以 Figma 規劃操作介面');
+    expect(text).toContain('程式由其他工程師實作');
+    expect(text).not.toContain('個人 AI 知識平台（RAG）');
   });
 
   it('dist 首頁獎勵系統狀態', () => {
@@ -148,7 +150,7 @@ describe('dist 首頁', () => {
     expect(externalLinkCount).toBeGreaterThan(0);
   });
 
-  it('dist 首頁其他作品寫明責任，且只連到站內案例頁', () => {
+  it('dist 首頁其他作品只用一句話介紹 RAG，並連到站內案例頁', () => {
     const $ = loadHome();
     const section = $('[data-section="other-work"]');
     const hrefs = section
@@ -156,9 +158,10 @@ describe('dist 首頁', () => {
       .toArray()
       .map((element) => $(element).attr('href') ?? '');
 
-    expect(normalizeText(section.text())).toContain('程式由其他工程師實作');
-    for (const href of hrefs) expect(href, '其他作品只能連到站內案例頁').toMatch(/^\/work\/[a-z0-9-]+\/$/);
-    expect(hrefs.filter((href) => href === '/work/inventory-system-planning/')).toHaveLength(1);
+    expect(normalizeText(section.find('.other-list__title + p').text())).toBe(
+      '運用檢索增強生成，支援以自然語言查詢個人工作筆記。',
+    );
+    expect(hrefs).toEqual(['/work/personal-rag-knowledge-platform/']);
   });
 
   it('dist 首頁我怎麼工作有三點', () => {

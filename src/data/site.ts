@@ -44,7 +44,7 @@ export const site: Site = {
   name: '林昱均',
   alternateName: 'Erica Lin',
   jobTitle: '產品導向前端工程師',
-  tagline: '開發 AI 與 RAG 應用',
+  tagline: '把業務需求做成可上線的系統｜具視覺設計背景',
   location: '新北市',
   links: {
     github: 'https://github.com/chunchunl',

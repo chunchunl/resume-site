@@ -19,7 +19,7 @@ export function buildCase(facts: Facts): CaseContent {
   return {
     slug: 'inventory-system-planning',
     lang: 'zh-TW',
-    order: 4,
+    order: 3,
     title: '庫存管理系統規劃',
     summary:
       '連鎖健身品牌的店舖與總部之間，有訂購、出貨、進貨、調撥、退單與贈品等流程。我負責需求、操作流程與介面規劃，並於店舖端開發完成後執行 API 驗收；程式由其他工程師實作。',

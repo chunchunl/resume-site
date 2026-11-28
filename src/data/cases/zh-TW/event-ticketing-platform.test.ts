@@ -8,11 +8,11 @@ import { buildCase } from './event-ticketing-platform';
 /** 只改活動平台四個欄位的兩組假事實；四個值彼此都不同，也不同於正式的事實。 */
 const factsA: Facts = {
   ...facts,
-  eventPlatform: { backendTests: 611, frontendTests: 322, loadTestRequests: 2455, e2eIssuesFixed: 13 },
+  eventPlatform: { status: 'launched', backendTests: 611, frontendTests: 322, loadTestRequests: 2455, e2eIssuesFixed: 13 },
 };
 const factsB: Facts = {
   ...facts,
-  eventPlatform: { backendTests: 733, frontendTests: 288, loadTestRequests: 3566, e2eIssuesFixed: 27 },
+  eventPlatform: { status: 'launched', backendTests: 733, frontendTests: 288, loadTestRequests: 3566, e2eIssuesFixed: 27 },
 };
 
 /** 一組事實在頁面上會出現的寫法。 */
@@ -45,7 +45,7 @@ describe('活動報名與驗票平台案例', () => {
     expect(validateCase(content)).toEqual([]);
     expect(content.slug).toBe('event-ticketing-platform');
     expect(content.lang).toBe('zh-TW');
-    expect(content.order).toBe(2);
+    expect(content.order).toBe(1);
     expect(content.title).toBe('活動報名與驗票平台');
   });
 
@@ -105,6 +105,13 @@ describe('活動報名與驗票平台案例', () => {
       'Jenkins',
     ]);
     expect(content.maturity).toBe('已部署 UAT 與正式環境；正式活動數據待活動結束後補充');
+  });
+
+  it('event buildCase 依事實檔顯示部署狀態', () => {
+    const content = buildCase({ ...facts, eventPlatform: { ...facts.eventPlatform, status: 'testing' } });
+
+    expect(content.maturity).toBe('測試中');
+    expect(content.results.join(' ')).not.toContain('已部署');
   });
 
   it('event buildCase 有兩張圖：使用流程與分層架構', () => {

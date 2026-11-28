@@ -1,22 +1,22 @@
 import { describe, expect, it } from 'vitest';
-import { formatNumber, formatRatio } from '../lib/format';
+import { formatNumber } from '../lib/format';
 import { rewardStatusLabel } from '../lib/status';
-import type { Facts } from './facts';
+import { facts, type Facts } from './facts';
 import { buildHome } from './home';
 import { site, type Site } from './site';
 
 /** 兩組假事實：每個欄位的值都不同，也都不同於正式的事實。 */
 const factsA: Facts = {
-  eventPlatform: { backendTests: 611, frontendTests: 322, loadTestRequests: 2455, e2eIssuesFixed: 13 },
+  eventPlatform: { status: 'launched', backendTests: 611, frontendTests: 322, loadTestRequests: 2455, e2eIssuesFixed: 13 },
   rewardSystem: { status: 'testing', milestoneVisits: 120 },
-  rag: { indexedChunks: 4100, evalBefore: { passed: 11, total: 19 }, evalAfter: { passed: 21, total: 21 } },
+  rag: facts.rag,
   inventory: { alignmentMeetings: 7, gapItems: 38 },
 };
 
 const factsB: Facts = {
-  eventPlatform: { backendTests: 733, frontendTests: 288, loadTestRequests: 3566, e2eIssuesFixed: 27 },
+  eventPlatform: { status: 'launched', backendTests: 733, frontendTests: 288, loadTestRequests: 3566, e2eIssuesFixed: 27 },
   rewardSystem: { status: 'launched', milestoneVisits: 150 },
-  rag: { indexedChunks: 5200, evalBefore: { passed: 9, total: 23 }, evalAfter: { passed: 25, total: 25 } },
+  rag: facts.rag,
   inventory: { alignmentMeetings: 9, gapItems: 43 },
 };
 
@@ -33,9 +33,8 @@ function formattedValues(facts: Facts): string[] {
     `${formatNumber(facts.eventPlatform.frontendTests)} 項`,
     `${formatNumber(facts.eventPlatform.loadTestRequests)} 個請求`,
     `修正 ${formatNumber(facts.eventPlatform.e2eIssuesFixed)} 個`,
-    `${formatNumber(facts.rag.indexedChunks)} 個`,
-    formatRatio(facts.rag.evalBefore, 'zh-TW'),
-    formatRatio(facts.rag.evalAfter, 'zh-TW'),
+    `前 ${formatNumber(facts.inventory.alignmentMeetings)} 場`,
+    `${formatNumber(facts.inventory.gapItems)} 項落差`,
     rewardStatusLabel(facts.rewardSystem.status, 'zh-TW'),
     `每累積 ${formatNumber(facts.rewardSystem.milestoneVisits)} 次`,
   ];
@@ -49,10 +48,8 @@ function rawValues(facts: Facts): string[] {
     formatNumber(facts.eventPlatform.loadTestRequests),
     String(facts.eventPlatform.loadTestRequests),
     formatNumber(facts.eventPlatform.e2eIssuesFixed),
-    formatNumber(facts.rag.indexedChunks),
-    String(facts.rag.indexedChunks),
-    formatRatio(facts.rag.evalBefore, 'zh-TW'),
-    formatRatio(facts.rag.evalAfter, 'zh-TW'),
+    `前 ${formatNumber(facts.inventory.alignmentMeetings)} 場`,
+    `${formatNumber(facts.inventory.gapItems)} 項落差`,
     rewardStatusLabel(facts.rewardSystem.status, 'zh-TW'),
     formatNumber(facts.rewardSystem.milestoneVisits),
   ];
@@ -83,24 +80,23 @@ describe('buildHome', () => {
   it('buildHome 庫存系統寫明責任', () => {
     const home = buildHome(factsA, fullSite);
 
-    expect(home.otherWork).toHaveLength(1);
-    expect(home.otherWork[0]?.title).toContain('庫存');
-    expect(fullText(home.otherWork)).toContain('程式由其他工程師實作');
-    expect(home.otherWork[0]?.href).toBe('/work/inventory-system-planning/');
+    const inventory = home.cases[2];
+    expect(inventory?.summary).toContain('以 Figma 規劃操作介面');
+    expect(inventory?.role).toContain('程式由其他工程師實作');
   });
 
   it('buildHome 卡片順序與連結', () => {
     const { cases } = buildHome(factsA, fullSite);
 
     expect(cases.map((card) => card.href)).toEqual([
-      '/work/personal-rag-knowledge-platform/',
       '/work/event-ticketing-platform/',
       '/work/member-milestone-rewards/',
+      '/work/inventory-system-planning/',
     ]);
     expect(cases.map((card) => card.title)).toEqual([
-      '個人 AI 知識平台（RAG）',
       '活動報名與驗票平台',
       '會員運動里程碑獎勵系統',
+      '庫存管理系統規劃',
     ]);
   });
 
@@ -115,33 +111,39 @@ describe('buildHome', () => {
   });
 
   it('buildHome 只有獎勵系統卡帶狀態與 reward-system 標記', () => {
-    const [ragCard, eventCard, rewardCard] = buildHome(factsA, fullSite).cases;
+    const [eventCard, rewardCard, inventoryCard] = buildHome(factsA, fullSite).cases;
 
     expect(rewardCard?.section).toBe('reward-system');
     expect(rewardCard?.status).toBe(rewardStatusLabel('testing', 'zh-TW'));
-    expect(buildHome(factsB, fullSite).cases[2]?.status).toBe(rewardStatusLabel('launched', 'zh-TW'));
+    expect(buildHome(factsB, fullSite).cases[1]?.status).toBe(rewardStatusLabel('launched', 'zh-TW'));
     expect(eventCard?.section).toBeUndefined();
     expect(eventCard?.status).toBeUndefined();
-    expect(ragCard?.section).toBeUndefined();
-    expect(ragCard?.status).toBeUndefined();
+    expect(inventoryCard?.section).toBeUndefined();
+    expect(inventoryCard?.status).toBeUndefined();
   });
 
   it('buildHome 測試中的獎勵系統卡不含「已上線」、日期與版本號', () => {
-    const text = fullText(buildHome(factsA, fullSite).cases[2]);
+    const text = fullText(buildHome(factsA, fullSite).cases[1]);
 
     expect(text).not.toContain('已上線');
     expect(text).not.toMatch(/\d{4}\s*[-/.年]\s*\d{1,2}/);
     expect(text).not.toMatch(/\d+\.\d+\.\d+\.\d+/);
   });
 
-  it('buildHome 第一屏：姓名、職稱、副標、RAG 介紹與操作連結', () => {
+  it('buildHome 第一屏：姓名、職稱、副標、產品與設計介紹與操作連結', () => {
     const { hero } = buildHome(factsA, fullSite);
 
     expect(hero.name).toBe('林昱均');
     expect(hero.alternateName).toBe('Erica Lin');
     expect(hero.jobTitle).toBe('產品導向前端工程師');
-    expect(hero.tagline).toBe('開發 AI 與 RAG 應用');
-    expect(hero.intro).toContain('個人 AI 知識平台（RAG）');
+    expect(hero.tagline).toBe('把業務需求做成可上線的系統｜具視覺設計背景');
+    expect(hero.intro).toContain('具視覺設計背景');
+    expect(hero.intro).toContain('獨立開發並部署活動報名與驗票平台');
+    expect(hero.intro).toContain('會員運動里程碑獎勵系統（核心功能完成，測試中）');
+    expect(hero.intro).not.toMatch(/AI|RAG/);
+    expect(buildHome(factsB, fullSite).hero.intro).toContain('會員運動里程碑獎勵系統（已上線）');
+    const testingEvent = { ...factsA, eventPlatform: { ...factsA.eventPlatform, status: 'testing' as const } };
+    expect(buildHome(testingEvent, fullSite).hero.intro).not.toContain('並部署');
     expect(hero.actions).toEqual([
       { label: '合作洽詢', href: '/services/' },
       { label: '求職履歷', href: '/resume/' },
@@ -202,13 +204,14 @@ describe('buildHome', () => {
     expect(JSON.stringify(home)).not.toContain('null');
   });
 
-  it('buildHome RAG 卡片不描述修正前的弱點', () => {
-    const rag = buildHome(factsA, fullSite).cases.find((item) => item.href === '/work/personal-rag-knowledge-platform/');
-    const text = fullText(rag);
-
-    expect(rag).toBeDefined();
-    // Erica 2026-11-18：只寫現在怎麼保護，不寫修正前哪裡沒擋。
-    expect(text).not.toMatch(/沒有限制|沒有檢查|預設拒絕|白名單|靜默|存取控制問題/);
+  it('buildHome 其他作品以一句話介紹個人 AI 知識平台', () => {
+    expect(buildHome(factsA, fullSite).otherWork).toEqual([
+      {
+        title: '個人 AI 知識平台（RAG）',
+        description: '運用檢索增強生成，支援以自然語言查詢個人工作筆記。',
+        href: '/work/personal-rag-knowledge-platform/',
+      },
+    ]);
   });
 
   it('buildHome 文案不用破折號，也不寫延後公開的內容', () => {
