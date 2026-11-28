@@ -48,6 +48,7 @@ describe('buildResume', () => {
   it('buildResume 區塊齊全', () => {
     const content = buildResume(facts, site);
 
+    expect(content.download).toEqual({ label: '下載 PDF 履歷', href: '/resume.pdf' });
     expect(content.summary.trim()).not.toBe('');
     expect(content.experience).toHaveLength(3);
     expect(content.experience[0]?.points).toHaveLength(4);

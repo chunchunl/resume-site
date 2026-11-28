@@ -5,6 +5,7 @@
 import { formatNumber, formatRatio } from '../lib/format';
 import { rewardStatusLabel } from '../lib/status';
 import type { Facts } from './facts';
+import { RESUME_DOWNLOAD } from './resume';
 import type { Site } from './site';
 
 /** 一個帶文字的連結。 */
@@ -27,7 +28,7 @@ export interface HomeHero {
   tagline: string;
   /** 一段自我介紹。 */
   intro: string;
-  /** 兩個主按鈕：接案與求職。 */
+  /** 第一屏的操作連結。 */
   actions: HomeLink[];
   /** 次要連結（GitHub、LinkedIn）；沒有網址的不列。 */
   links: HomeLink[];
@@ -163,14 +164,27 @@ export function buildHome(facts: Facts, site: Site): HomeContent {
       jobTitle: site.jobTitle,
       tagline: site.tagline,
       intro:
-        '具視覺設計背景的前端工程師。我在連鎖健身品牌 Curves 從零獨立開發活動報名驗票平台，並在既有企業架構中端到端交付會員獎勵系統。除 React 前端外，亦負責資料庫、後端 API、排程、測試與部署。',
+        '我開發個人 AI 知識平台（RAG），以自然語言查詢工作筆記。我也曾在連鎖健身品牌 Curves 獨立開發活動報名與驗票平台，並在既有企業架構中端到端交付會員獎勵系統。',
       actions: [
         { label: '合作洽詢', href: '/services/' },
         { label: '求職履歷', href: '/resume/' },
+        RESUME_DOWNLOAD,
       ],
       links: siteProfiles(site),
     },
     cases: [
+      {
+        title: '個人 AI 知識平台（RAG）',
+        href: '/work/personal-rag-knowledge-platform/',
+        summary: '我的個人知識庫，收集工作上容易忘記的細節，可隨時以自然語言查詢；僅限本人使用。',
+        role: '獨立負責問題定義、方案取捨與驗收',
+        tech: ['Cloudflare Workers AI', 'Vectorize', 'D1', 'R2', 'LINE Messaging API', 'Cloudflare Access'],
+        results: [
+          `找出同步中斷的原因，重建約 ${formatNumber(rag.indexedChunks)} 個索引段落並補上日期資訊`,
+          `固定評估題組由 ${formatRatio(rag.evalBefore, 'zh-TW')} 題提升至 ${formatRatio(rag.evalAfter, 'zh-TW')} 題`,
+          'LINE 與網站兩個入口均僅限本人使用，並從外部逐一驗證',
+        ],
+      },
       {
         title: '活動報名與驗票平台',
         href: '/work/event-ticketing-platform/',
@@ -199,18 +213,6 @@ export function buildHome(facts: Facts, site: Site): HomeContent {
         ],
         status: rewardStatusLabel(rewardSystem.status, 'zh-TW'),
         section: 'reward-system',
-      },
-      {
-        title: '個人 AI 知識平台（RAG）',
-        href: '/work/personal-rag-knowledge-platform/',
-        summary: '我的個人知識庫，收集工作上容易忘記的細節，可隨時以自然語言查詢；僅限本人使用。',
-        role: '獨立負責問題定義、方案取捨與驗收',
-        tech: ['Cloudflare Workers AI', 'Vectorize', 'D1', 'R2', 'LINE Messaging API', 'Cloudflare Access'],
-        results: [
-          `找出同步中斷的原因，重建約 ${formatNumber(rag.indexedChunks)} 個索引段落並補上日期資訊`,
-          `固定評估題組由 ${formatRatio(rag.evalBefore, 'zh-TW')} 題提升至 ${formatRatio(rag.evalAfter, 'zh-TW')} 題`,
-          'LINE 與網站兩個入口均僅限本人使用，並從外部逐一驗證',
-        ],
       },
     ],
     otherWork: [

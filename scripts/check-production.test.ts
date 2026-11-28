@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
-import { RESUME_PDF_HREF } from '../src/data/resume';
+import { RESUME_DOWNLOAD_HREF, RESUME_PDF_HREF } from '../src/data/resume';
 import { site } from '../src/data/site';
 import { buildRobotsTxt } from '../src/lib/robots';
 import {
@@ -172,6 +172,7 @@ function healthySite(): Map<string, FakePage> {
     [`${BASE}/work/`, { body: '<html></html>' }],
     [`${BASE}/llms.txt`, { headers: llmsHeaders, body: `- [首頁](${BASE}/): 首頁。\n- [案例列表](${BASE}/work/): 案例。\n` }],
     [`${BASE}/robots.txt`, { body: buildRobotsTxt(site) }],
+    [`${BASE}${RESUME_DOWNLOAD_HREF}`, { status: 301, headers: { location: RESUME_PDF_HREF } }],
     [`${BASE}${RESUME_PDF_HREF}`, { headers: { 'content-type': 'application/pdf' }, body: '%PDF-1.7' }],
     [
       `${BASE}/`,
@@ -218,6 +219,18 @@ describe('runChecks（假站台，不連網）', () => {
     const results = await runChecks(BASE, REAL_HEADERS_FILE);
     expect(failedNames(results)).toEqual([]);
     expect(results.length).toBeGreaterThanOrEqual(14);
+  });
+
+  it.each([
+    { status: 302, headers: { location: RESUME_PDF_HREF } },
+    { status: 301, headers: { location: '/resume/' } },
+    { status: 404 },
+  ])('runChecks 穩定履歷網址回應不符預期時會失敗：%j', async (response) => {
+    const pages = healthySite();
+    pages.set(`${BASE}${RESUME_DOWNLOAD_HREF}`, response);
+    stubSite(pages);
+
+    expect(failedNames(await runChecks(BASE, REAL_HEADERS_FILE))).toEqual(['穩定履歷網址以 301 轉到現行 PDF']);
   });
 
   it('runChecks 樣式檔 404 會失敗', async () => {

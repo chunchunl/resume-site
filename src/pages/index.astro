@@ -6,15 +6,16 @@ import HeroActionIcon from '../components/HeroActionIcon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { facts } from '../data/facts';
 import { buildHome } from '../data/home';
+import { RESUME_DOWNLOAD_HREF } from '../data/resume';
 import { site } from '../data/site';
 import { buildPersonJsonLd, buildWebSiteJsonLd, siteFullName } from '../lib/seo';
 
 const home = buildHome(facts, site);
 const fullName = siteFullName(site);
 
-/** 依連結網址決定主按鈕圖示；求職履歷用文件圖示，其餘（接案洽詢）用對話框圖示。 */
+/** 依連結網址決定主按鈕圖示；履歷連結用文件圖示，其餘（接案洽詢）用對話框圖示。 */
 function actionIconKind(href: string): 'services' | 'resume' {
-  return href === '/resume/' ? 'resume' : 'services';
+  return href === '/resume/' || href === RESUME_DOWNLOAD_HREF ? 'resume' : 'services';
 }
 ---
 
@@ -35,7 +36,7 @@ function actionIconKind(href: string): 'services' | 'resume' {
         {
           home.hero.actions.map((action, index) => (
             <li>
-              <a class:list={['button', index === 0 ? 'button--primary' : 'button--secondary']} href={action.href}>
+              <a class:list={['button', index === 0 ? 'button--primary' : 'button--secondary']} href={action.href} download={action.href === RESUME_DOWNLOAD_HREF}>
                 <HeroActionIcon kind={actionIconKind(action.href)} />
                 {action.label}
               </a>

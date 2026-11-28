@@ -17,7 +17,7 @@ export function buildCase(facts: Facts): CaseContent {
   return {
     slug: 'event-ticketing-platform',
     lang: 'zh-TW',
-    order: 1,
+    order: 2,
     title: '活動報名與驗票平台',
     summary:
       '將原本分散於試算表、Email 與紙本名單的活動流程，整合為涵蓋店舖報名、電子票券、手機驗票與即時看板的單一平台。',

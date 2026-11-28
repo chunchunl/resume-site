@@ -37,7 +37,7 @@ describe('會員運動里程碑獎勵系統案例', () => {
     expect(validateCase(content)).toEqual([]);
     expect(content.slug).toBe('member-milestone-rewards');
     expect(content.lang).toBe('zh-TW');
-    expect(content.order).toBe(2);
+    expect(content.order).toBe(3);
     expect(content.title).toBe('會員運動里程碑獎勵系統');
     expect(headings.filter((heading) => heading.endsWith('？')).length).toBeGreaterThanOrEqual(4);
     for (const required of ['此系統解決的問題是什麼？', '負責範圍包含哪些？', '排程重新執行時，如何避免重複？', '如何驗證系統正確？']) {

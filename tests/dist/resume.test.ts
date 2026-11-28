@@ -11,7 +11,7 @@ import { scanText } from '../../scripts/scan-sensitive';
 import { distDir, normalizeText, readDist } from './helpers';
 
 const PDF_PATH = 'resume/erica-lin-resume-zh.pdf';
-const PDF_HREF = `/${PDF_PATH}`;
+const PDF_HREF = '/resume.pdf';
 const content = buildResume(facts, site);
 const PAGE_TITLE = content.title;
 
@@ -71,6 +71,7 @@ describe('dist 求職頁', () => {
     expect($('h1')).toHaveLength(1);
     expect(download).toHaveLength(1);
     expect(download.attr('href')).toBe(PDF_HREF);
+    expect(download.is('.button[download]')).toBe(true);
     expect(normalizeText(download.text())).toBe('下載 PDF 履歷');
     expect(existsSync(`${distDir}/${PDF_PATH}`)).toBe(true);
     expect($('head > title').text()).toBe(PAGE_TITLE);

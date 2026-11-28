@@ -45,7 +45,7 @@ describe('活動報名與驗票平台案例', () => {
     expect(validateCase(content)).toEqual([]);
     expect(content.slug).toBe('event-ticketing-platform');
     expect(content.lang).toBe('zh-TW');
-    expect(content.order).toBe(1);
+    expect(content.order).toBe(2);
     expect(content.title).toBe('活動報名與驗票平台');
   });
 

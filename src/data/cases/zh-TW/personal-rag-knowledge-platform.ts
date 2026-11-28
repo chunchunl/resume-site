@@ -17,7 +17,8 @@ export function buildCase(facts: Facts): CaseContent {
   return {
     slug: 'personal-rag-knowledge-platform',
     lang: 'zh-TW',
-    order: 3,
+    // TODO: 取得可公開的產品名稱與延遲實測資料後，再補充案例。
+    order: 1,
     title: '個人 AI 知識平台（RAG）',
     summary: '我的個人知識庫，收集工作上容易忘記的專案決策、會議結論與技術細節，可隨時以自然語言提問查詢；僅限本人使用。',
     period: '2026-07 至今',

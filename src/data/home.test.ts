@@ -93,14 +93,14 @@ describe('buildHome', () => {
     const { cases } = buildHome(factsA, fullSite);
 
     expect(cases.map((card) => card.href)).toEqual([
+      '/work/personal-rag-knowledge-platform/',
       '/work/event-ticketing-platform/',
       '/work/member-milestone-rewards/',
-      '/work/personal-rag-knowledge-platform/',
     ]);
     expect(cases.map((card) => card.title)).toEqual([
+      '個人 AI 知識平台（RAG）',
       '活動報名與驗票平台',
       '會員運動里程碑獎勵系統',
-      '個人 AI 知識平台（RAG）',
     ]);
   });
 
@@ -115,11 +115,11 @@ describe('buildHome', () => {
   });
 
   it('buildHome 只有獎勵系統卡帶狀態與 reward-system 標記', () => {
-    const [eventCard, rewardCard, ragCard] = buildHome(factsA, fullSite).cases;
+    const [ragCard, eventCard, rewardCard] = buildHome(factsA, fullSite).cases;
 
     expect(rewardCard?.section).toBe('reward-system');
     expect(rewardCard?.status).toBe(rewardStatusLabel('testing', 'zh-TW'));
-    expect(buildHome(factsB, fullSite).cases[1]?.status).toBe(rewardStatusLabel('launched', 'zh-TW'));
+    expect(buildHome(factsB, fullSite).cases[2]?.status).toBe(rewardStatusLabel('launched', 'zh-TW'));
     expect(eventCard?.section).toBeUndefined();
     expect(eventCard?.status).toBeUndefined();
     expect(ragCard?.section).toBeUndefined();
@@ -127,24 +127,25 @@ describe('buildHome', () => {
   });
 
   it('buildHome 測試中的獎勵系統卡不含「已上線」、日期與版本號', () => {
-    const text = fullText(buildHome(factsA, fullSite).cases[1]);
+    const text = fullText(buildHome(factsA, fullSite).cases[2]);
 
     expect(text).not.toContain('已上線');
     expect(text).not.toMatch(/\d{4}\s*[-/.年]\s*\d{1,2}/);
     expect(text).not.toMatch(/\d+\.\d+\.\d+\.\d+/);
   });
 
-  it('buildHome 第一屏：姓名、職稱、副標與兩個主按鈕', () => {
+  it('buildHome 第一屏：姓名、職稱、副標、RAG 介紹與操作連結', () => {
     const { hero } = buildHome(factsA, fullSite);
 
     expect(hero.name).toBe('林昱均');
     expect(hero.alternateName).toBe('Erica Lin');
     expect(hero.jobTitle).toBe('產品導向前端工程師');
-    expect(hero.tagline).toBe('React・TypeScript｜從需求做到上線');
-    expect(hero.intro.trim()).not.toBe('');
+    expect(hero.tagline).toBe('開發 AI 與 RAG 應用');
+    expect(hero.intro).toContain('個人 AI 知識平台（RAG）');
     expect(hero.actions).toEqual([
       { label: '合作洽詢', href: '/services/' },
       { label: '求職履歷', href: '/resume/' },
+      { label: '下載 PDF 履歷', href: '/resume.pdf' },
     ]);
     expect(hero.links).toEqual([
       { label: 'GitHub', href: fullSite.links.github },

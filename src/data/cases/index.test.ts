@@ -44,9 +44,9 @@ describe('案例清單', () => {
     const homeHrefs = home.cases.map((item) => item.href);
 
     expect(slugs).toEqual([
+      'personal-rag-knowledge-platform',
       'event-ticketing-platform',
       'member-milestone-rewards',
-      'personal-rag-knowledge-platform',
       'inventory-system-planning',
     ]);
     // 前三個和首頁三張代表作卡片的連結一一對應；第四個是首頁「其他作品」連過去的規劃案例。

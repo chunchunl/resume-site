@@ -48,6 +48,10 @@ describe('dist 首頁', () => {
     expect(hero.find('h1')).toHaveLength(1);
     expect(normalizeText(hero.text())).toContain(site.jobTitle);
     expect(normalizeText(hero.text())).toContain(site.tagline);
+    expect(normalizeText(hero.find('.hero__intro').text())).toContain('個人 AI 知識平台（RAG）');
+    const download = hero.find('.hero__actions a.button[href="/resume.pdf"][download]');
+    expect(download).toHaveLength(1);
+    expect(normalizeText(download.text())).toBe('下載 PDF 履歷');
     expect(hero.find('a[href="/services/"]')).toHaveLength(1);
     expect(hero.find('a[href="/resume/"]')).toHaveLength(1);
     expect(normalizeText(hero.find('a[href="/services/"]').text())).toBe('合作洽詢');
@@ -73,6 +77,7 @@ describe('dist 首頁', () => {
       .map((element) => $(element).attr('href'));
 
     expect(links).toHaveLength(3);
+    expect(links[0]).toBe('/work/personal-rag-knowledge-platform/');
     expect(links).toEqual(buildHome(facts, site).cases.map((card) => card.href));
   });
 

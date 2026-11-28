@@ -17,6 +17,7 @@ describe('dist 案例列表頁', () => {
 
     expect(normalizeText($('main h1').text())).toBe('案例');
     expect(hrefs).toHaveLength(cases.length);
+    expect(hrefs[0]).toBe('/work/personal-rag-knowledge-platform/');
     expect(hrefs).toEqual(cases.map((item) => `/work/${item.slug}/`));
   });
 
