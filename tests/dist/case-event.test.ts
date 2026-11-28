@@ -100,7 +100,7 @@ describe('dist 活動案例頁', () => {
     // 圖的資料夾不在 check:facts 的範圍內，改在這裡確認圖裡的文字沒有寫死事實數字。
     const svgText = loadPage()('main svg').text();
 
-    for (const value of Object.values(facts.eventPlatform)) {
+    for (const value of Object.values(facts.eventPlatform).filter((value) => typeof value === 'number')) {
       expect(svgText).not.toContain(formatNumber(value));
     }
   });

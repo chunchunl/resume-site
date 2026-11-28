@@ -14,6 +14,8 @@ export function buildCase(facts: Facts): CaseContent {
   const loadTestRequests = formatNumber(eventPlatform.loadTestRequests);
   const e2eIssuesFixed = formatNumber(eventPlatform.e2eIssuesFixed);
 
+  const deployed = eventPlatform.status === 'launched';
+
   return {
     slug: 'event-ticketing-platform',
     lang: 'zh-TW',
@@ -24,7 +26,9 @@ export function buildCase(facts: Facts): CaseContent {
     period: '2026-04 至今',
     role: '獨立開發',
     tech: ['React', 'TypeScript', 'MUI', 'Node.js', 'Express', 'SQL Server', 'Socket.IO', 'Azure Web App', 'Jenkins'],
-    maturity: '已部署 UAT 與正式環境；正式活動數據待活動結束後補充',
+    maturity: deployed
+      ? '已部署 UAT 與正式環境；正式活動數據待活動結束後補充'
+      : '測試中',
     sections: [
       {
         heading: '此平台解決的問題是什麼？',
@@ -80,7 +84,7 @@ export function buildCase(facts: Facts): CaseContent {
       `後端 ${backendTests} 項、前端 ${frontendTests} 項自動測試通過，lint 0`,
       `上線前修正 ${e2eIssuesFixed} 個單元測試未發現的跨角色問題`,
       `UAT 壓測 ${loadTestRequests} 個請求無非預期錯誤`,
-      '已部署 UAT 與正式環境，正式活動的數據將於活動結束後補充',
+      ...(deployed ? ['已部署 UAT 與正式環境，正式活動的數據將於活動結束後補充'] : []),
     ],
     faq: [
       {

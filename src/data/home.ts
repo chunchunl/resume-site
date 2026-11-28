@@ -2,9 +2,11 @@
  * 首頁內容：接收事實與身分資料，回傳首頁要顯示的文字。
  * 數字一律從事實檔取值，這裡不寫死；狀態文字由 rewardStatusLabel 產生。
  */
-import { formatNumber, formatRatio } from '../lib/format';
+import { formatNumber } from '../lib/format';
 import { rewardStatusLabel } from '../lib/status';
+import { ragSummary } from './cases/zh-TW/personal-rag-knowledge-platform';
 import type { Facts } from './facts';
+import { RESUME_DOWNLOAD } from './resume';
 import type { Site } from './site';
 
 /** 一個帶文字的連結。 */
@@ -27,7 +29,7 @@ export interface HomeHero {
   tagline: string;
   /** 一段自我介紹。 */
   intro: string;
-  /** 兩個主按鈕：接案與求職。 */
+  /** 第一屏的操作連結。 */
   actions: HomeLink[];
   /** 次要連結（GitHub、LinkedIn）；沒有網址的不列。 */
   links: HomeLink[];
@@ -154,7 +156,10 @@ function contactDescription(emailCount: number): string {
  * @param site 網站身分；值為 `null` 的連結與信箱不會出現在輸出裡。
  */
 export function buildHome(facts: Facts, site: Site): HomeContent {
-  const { eventPlatform, rewardSystem, rag } = facts;
+  const { eventPlatform, rewardSystem, inventory } = facts;
+
+  const eventDelivery = eventPlatform.status === 'launched' ? '獨立開發並部署' : '獨立開發';
+  const rewardStatus = rewardStatusLabel(rewardSystem.status, 'zh-TW');
 
   return {
     hero: {
@@ -163,10 +168,11 @@ export function buildHome(facts: Facts, site: Site): HomeContent {
       jobTitle: site.jobTitle,
       tagline: site.tagline,
       intro:
-        '具視覺設計背景的前端工程師。我在連鎖健身品牌 Curves 從零獨立開發活動報名驗票平台，並在既有企業架構中端到端交付會員獎勵系統。除 React 前端外，亦負責資料庫、後端 API、排程、測試與部署。',
+        `我從店舖與會員的操作流程出發，將業務需求做成好用、可上線的系統。我具視覺設計背景，能將設計稿落實為前端介面，並兼顧操作細節。在 Curves，我${eventDelivery}活動報名與驗票平台，也在既有企業架構中開發會員運動里程碑獎勵系統（${rewardStatus}）。`,
       actions: [
         { label: '合作洽詢', href: '/services/' },
         { label: '求職履歷', href: '/resume/' },
+        RESUME_DOWNLOAD,
       ],
       links: siteProfiles(site),
     },
@@ -177,10 +183,10 @@ export function buildHome(facts: Facts, site: Site): HomeContent {
         org: CURVES,
         summary:
           '將原本分散於試算表、Email 與紙本名單的活動流程，整合為涵蓋店舖報名、電子票券、手機驗票與即時看板的單一平台。',
-        role: '獨立開發（需求、設計、前後端、資料庫、測試、部署）',
+        role: '獨立開發，負責需求釐清、介面設計、前後端實作與部署',
         tech: ['React', 'TypeScript', 'MUI', 'Node.js／Express', 'SQL Server', 'Socket.IO', 'Azure Web App', 'Jenkins'],
         results: [
-          `後端 ${formatNumber(eventPlatform.backendTests)} 項、前端 ${formatNumber(eventPlatform.frontendTests)} 項自動測試通過，lint 0`,
+          `後端 ${formatNumber(eventPlatform.backendTests)} 項、前端 ${formatNumber(eventPlatform.frontendTests)} 項自動測試通過`,
           `上線前以瀏覽器端到端驗證，找出並修正 ${formatNumber(eventPlatform.e2eIssuesFixed)} 個單元測試未發現的跨角色問題`,
           `UAT 壓測 ${formatNumber(eventPlatform.loadTestRequests)} 個請求無非預期錯誤`,
         ],
@@ -197,28 +203,27 @@ export function buildHome(facts: Facts, site: Site): HomeContent {
           '獨立完成資料模型、狀態機、API、每日與每週排程，以及會員端與店舖端',
           '排程可重新執行而不重複，各店舖錯誤獨立處理，單一店舖出錯不影響其他店舖',
         ],
-        status: rewardStatusLabel(rewardSystem.status, 'zh-TW'),
+        status: rewardStatus,
         section: 'reward-system',
       },
       {
-        title: '個人 AI 知識平台（RAG）',
-        href: '/work/personal-rag-knowledge-platform/',
-        summary: '我的個人知識庫，收集工作上容易忘記的細節，可隨時以自然語言查詢；僅限本人使用。',
-        role: '獨立負責問題定義、方案取捨與驗收',
-        tech: ['Cloudflare Workers AI', 'Vectorize', 'D1', 'R2', 'LINE Messaging API', 'Cloudflare Access'],
+        title: '庫存管理系統規劃',
+        href: '/work/inventory-system-planning/',
+        org: CURVES,
+        summary: '梳理店舖進貨、出貨、調撥、退單與贈品領用流程，以 Figma 規劃操作介面。',
+        role: '主導需求、操作流程與介面規劃，並執行 API 驗收。程式由其他工程師實作。',
+        tech: ['Figma', 'Mermaid', 'Asana'],
         results: [
-          `找出同步中斷的原因，重建約 ${formatNumber(rag.indexedChunks)} 個索引段落並補上日期資訊`,
-          `固定評估題組由 ${formatRatio(rag.evalBefore, 'zh-TW')} 題提升至 ${formatRatio(rag.evalAfter, 'zh-TW')} 題`,
-          'LINE 與網站兩個入口均僅限本人使用，並從外部逐一驗證',
+          `透過前 ${formatNumber(inventory.alignmentMeetings)} 場跨部門會議確認核心規則`,
+          `比對會議結論與介面原型，找出 ${formatNumber(inventory.gapItems)} 項落差`,
         ],
       },
     ],
     otherWork: [
       {
-        title: '庫存管理系統規劃',
-        description:
-          '主導店舖進貨、出貨、調撥、退單與贈品領用的需求、操作流程與 Figma 介面，並執行 API 驗收。程式由其他工程師實作。',
-        href: '/work/inventory-system-planning/',
+        title: '個人 AI 知識平台（RAG）',
+        description: ragSummary,
+        href: '/work/personal-rag-knowledge-platform/',
       },
     ],
     howIWork: [
@@ -231,8 +236,8 @@ export function buildHome(facts: Facts, site: Site): HomeContent {
         description: '單元測試、整合測試與瀏覽器端到端測試全數通過，並取得實際環境的結果後，才視為完成。',
       },
       {
-        title: 'AI 是工具，品質由我負責',
-        description: 'AI 協助探索與實作。生成的內容以既有程式、失敗的測試與實測結果核對，不直接採信。',
+        title: '將設計稿落實為操作介面',
+        description: '以 Figma 規劃操作流程與介面，實作時核對設計稿與實際操作細節。',
       },
     ],
     contact: {

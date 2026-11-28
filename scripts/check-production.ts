@@ -7,7 +7,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { RESUME_PDF_HREF } from '../src/data/resume';
+import { RESUME_DOWNLOAD_HREF, RESUME_PDF_HREF } from '../src/data/resume';
 import { site } from '../src/data/site';
 import { buildRobotsTxt, SITEMAP_INDEX_PATH } from '../src/lib/robots';
 import { parseHeadersFile } from './lib/headers-file';
@@ -236,6 +236,17 @@ export async function runChecks(baseUrl: string, headersFile: string): Promise<N
     pdfProblems.push(`Content-Type 是「${pdf.headers.get('content-type') ?? ''}」`);
   }
   add('履歷 PDF 回 200 且是 application/pdf', pdfProblems);
+
+  const downloadUrl = new URL(RESUME_DOWNLOAD_HREF, base).href;
+  const download = await fetchPage(downloadUrl);
+  const downloadProblems = statusProblems(download, downloadUrl, 301);
+  if ('headers' in download) {
+    const location = download.headers.get('location');
+    if (location === null || !URL.canParse(location, downloadUrl) || new URL(location, downloadUrl).href !== pdfUrl) {
+      downloadProblems.push(`Location 應指向 ${pdfUrl}，實際為「${location ?? ''}」`);
+    }
+  }
+  add('穩定履歷網址以 301 轉到現行 PDF', downloadProblems);
 
   // 安全標頭：首頁、樣式檔、不存在的網址都要帶齊。
   const homePage = await fetchPage(home);

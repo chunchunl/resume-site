@@ -48,7 +48,7 @@ describe('庫存管理系統規劃案例', () => {
     expect(validateCase(content)).toEqual([]);
     expect(content.slug).toBe('inventory-system-planning');
     expect(content.lang).toBe('zh-TW');
-    expect(content.order).toBe(4);
+    expect(content.order).toBe(3);
     expect(content.title).toBe('庫存管理系統規劃');
     expect(questions.length).toBeGreaterThanOrEqual(5);
     expect(content.faq.length).toBeGreaterThanOrEqual(4);

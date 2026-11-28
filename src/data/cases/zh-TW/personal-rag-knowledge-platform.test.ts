@@ -46,7 +46,7 @@ describe('個人 AI 知識平台案例', () => {
     expect(validateCase(content)).toEqual([]);
     expect(content.slug).toBe('personal-rag-knowledge-platform');
     expect(content.lang).toBe('zh-TW');
-    expect(content.order).toBe(3);
+    expect(content.order).toBe(4);
     expect(content.title).toBe('個人 AI 知識平台（RAG）');
     expect(headings.filter((heading) => heading.endsWith('？')).length).toBeGreaterThanOrEqual(3);
     for (const required of ['AI 為何會回答過時的內容？', '如何確認問題已修正？', '如何限制僅本人可使用？']) {
