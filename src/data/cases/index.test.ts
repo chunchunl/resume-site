@@ -47,6 +47,7 @@ describe('案例清單', () => {
       'event-ticketing-platform',
       'member-milestone-rewards',
       'inventory-system-planning',
+      'event-desk',
       'personal-rag-knowledge-platform',
     ]);
     // 前三個和首頁三張代表作卡片的連結一一對應；第四個是首頁「其他作品」連過去的個人專案。
