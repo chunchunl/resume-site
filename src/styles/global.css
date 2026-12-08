@@ -1108,7 +1108,7 @@ a:hover {
 @media print {
   @page {
     size: A4;
-    margin: 16mm 15mm;
+    margin: 14mm 15mm;
   }
 
   :root {
@@ -1116,7 +1116,8 @@ a:hover {
   }
 
   html {
-    font-size: 87.5%;
+    font-size: 81.25%;
+    font-family: "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
     color: #000000;
     background: #ffffff;
   }
