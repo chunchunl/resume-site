@@ -2,6 +2,7 @@ import * as cheerio from 'cheerio';
 import { describe, expect, it } from 'vitest';
 import { getCases } from '../../src/data/cases';
 import { facts } from '../../src/data/facts';
+import { buildHome } from '../../src/data/home';
 import { site } from '../../src/data/site';
 import { normalizeText, readDist } from './helpers';
 
@@ -17,6 +18,8 @@ describe('dist 案例列表頁', () => {
 
     expect(normalizeText($('main h1').text())).toBe('案例');
     expect(hrefs).toHaveLength(cases.length);
+    const { cases: featured, otherWork } = buildHome(facts, site);
+    expect(hrefs).toEqual([...featured, ...otherWork].map((item) => item.href));
     expect(hrefs).toEqual(cases.map((item) => `/work/${item.slug}/`));
   });
 

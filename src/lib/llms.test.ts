@@ -14,14 +14,14 @@ import { rewardStatusLabel } from './status';
  * 格式化後的寫法也不會包含正式值或另一組的值（例如 4,100 會含正式的 100，所以不用）。
  */
 const factsA: Facts = {
-  eventPlatform: { backendTests: 611, frontendTests: 322, loadTestRequests: 2466, e2eIssuesFixed: 13 },
+  eventPlatform: { status: 'launched', backendTests: 611, frontendTests: 322, loadTestRequests: 2466, e2eIssuesFixed: 13 },
   rewardSystem: { status: 'testing', milestoneVisits: 137 },
   rag: { indexedChunks: 4200, evalBefore: { passed: 11, total: 19 }, evalAfter: { passed: 21, total: 21 } },
   inventory: { alignmentMeetings: 7, gapItems: 38 },
 };
 
 const factsB: Facts = {
-  eventPlatform: { backendTests: 733, frontendTests: 288, loadTestRequests: 3566, e2eIssuesFixed: 27 },
+  eventPlatform: { status: 'launched', backendTests: 733, frontendTests: 288, loadTestRequests: 3566, e2eIssuesFixed: 27 },
   rewardSystem: { status: 'launched', milestoneVisits: 245 },
   rag: { indexedChunks: 5200, evalBefore: { passed: 9, total: 23 }, evalAfter: { passed: 25, total: 25 } },
   inventory: { alignmentMeetings: 9, gapItems: 43 },

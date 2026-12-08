@@ -22,6 +22,8 @@ export type RewardSystemStatus = 'testing' | 'launched';
 export interface Facts {
   /** 活動報名與驗票平台。 */
   eventPlatform: {
+    /** 正式環境的部署狀態。 */
+    status: 'testing' | 'launched';
     /** 後端自動測試通過項數。 */
     backendTests: number;
     /** 前端自動測試通過項數。 */
@@ -59,6 +61,7 @@ export interface Facts {
 /** 全站事實目前的值。 */
 export const facts: Facts = {
   eventPlatform: {
+    status: 'launched',
     backendTests: 547,
     frontendTests: 203,
     loadTestRequests: 1144,

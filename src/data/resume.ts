@@ -5,6 +5,8 @@ import type { Site } from './site';
 
 /** 公開 PDF 的網址；`npm run build:pdf` 產生的檔案放在 `public/` 下的同一個路徑。 */
 export const RESUME_PDF_HREF = '/resume/erica-lin-resume-zh.pdf';
+export const RESUME_DOWNLOAD_HREF = '/resume.pdf';
+export const RESUME_DOWNLOAD = { label: '下載 PDF 履歷', href: RESUME_DOWNLOAD_HREF } as const;
 
 /** 一段經歷或一筆學歷。 */
 export interface ResumeEntry {
@@ -207,7 +209,7 @@ export function buildResume(facts: Facts, site: Site): ResumeContent {
     ],
     skills: SKILLS,
     education: EDUCATION,
-    download: { label: '下載 PDF 履歷', href: RESUME_PDF_HREF },
+    download: RESUME_DOWNLOAD,
     contact: { email: site.contactEmails.jobs, url: site.url },
   };
 }

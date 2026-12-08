@@ -46,10 +46,10 @@ describe('案例清單', () => {
     expect(slugs).toEqual([
       'event-ticketing-platform',
       'member-milestone-rewards',
-      'personal-rag-knowledge-platform',
       'inventory-system-planning',
+      'personal-rag-knowledge-platform',
     ]);
-    // 前三個和首頁三張代表作卡片的連結一一對應；第四個是首頁「其他作品」連過去的規劃案例。
+    // 前三個和首頁三張代表作卡片的連結一一對應；第四個是首頁「其他作品」連過去的個人專案。
     expect(slugs.slice(0, 3).map((slug) => `/work/${slug}/`)).toEqual(homeHrefs);
     expect(`/work/${slugs[3]}/`).toBe(home.otherWork[0]?.href);
   });
