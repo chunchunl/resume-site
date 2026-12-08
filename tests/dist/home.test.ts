@@ -150,7 +150,7 @@ describe('dist 首頁', () => {
     expect(externalLinkCount).toBeGreaterThan(0);
   });
 
-  it('dist 首頁其他作品只用一句話介紹 RAG，並連到站內案例頁', () => {
+  it('dist 首頁其他作品列出 Event Desk 與 RAG，並連到站內案例頁', () => {
     const $ = loadHome();
     const section = $('[data-section="other-work"]');
     const hrefs = section
@@ -158,10 +158,10 @@ describe('dist 首頁', () => {
       .toArray()
       .map((element) => $(element).attr('href') ?? '');
 
-    expect(normalizeText(section.find('.other-list__title + p').text())).toBe(
+    expect(normalizeText(section.find('.other-list__title + p').last().text())).toBe(
       '運用檢索增強生成，支援以自然語言查詢個人工作筆記。',
     );
-    expect(hrefs).toEqual(['/work/personal-rag-knowledge-platform/']);
+    expect(hrefs).toEqual(['/work/event-desk/', '/work/personal-rag-knowledge-platform/']);
   });
 
   it('dist 首頁我怎麼工作有三點', () => {

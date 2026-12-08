@@ -49,6 +49,8 @@ export interface CaseContent {
   tech: string[];
   /** 成熟度（上線狀態）。 */
   maturity: string;
+  /** 選填：可公開的作品與原始碼連結。 */
+  links?: { label: string; href: string }[];
   /** 問句式段落。 */
   sections: CaseSection[];
   /** 結果條列，輸出在「結果為何？」段落內。 */

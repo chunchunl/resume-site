@@ -204,8 +204,9 @@ describe('buildHome', () => {
     expect(JSON.stringify(home)).not.toContain('null');
   });
 
-  it('buildHome 其他作品以一句話介紹個人 AI 知識平台', () => {
+  it('buildHome 其他作品呈現開源 FAQ 與個人 AI 知識平台', () => {
     expect(buildHome(factsA, fullSite).otherWork).toEqual([
+      { title: 'Event Desk｜開源活動 FAQ', description: '把活動公告做成可查證的問答。答得出來就附原文，公告沒寫就不猜。', href: '/work/event-desk/' },
       {
         title: '個人 AI 知識平台（RAG）',
         description: '運用檢索增強生成，支援以自然語言查詢個人工作筆記。',

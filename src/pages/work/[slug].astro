@@ -58,6 +58,13 @@ const breadcrumb: BreadcrumbItem[] = [
         <h1 class="case__title">{content.title}</h1>
         <p class="case__summary">{content.summary}</p>
       </div>
+      {content.links && (
+        <ul class="hero__actions" aria-label="作品連結">
+          {content.links.map(({ label, href }) => (
+            <li><a class="button button--secondary" href={href} rel="noopener noreferrer">{label}</a></li>
+          ))}
+        </ul>
+      )}
       <CaseSummaryTable content={content} />
 
       {

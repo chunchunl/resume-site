@@ -8,6 +8,7 @@ import { validateCase, type CaseContent } from './types';
 import { buildCase as buildEventTicketingPlatform } from './zh-TW/event-ticketing-platform';
 import { buildCase as buildMemberMilestoneRewards } from './zh-TW/member-milestone-rewards';
 import { buildCase as buildPersonalRagKnowledgePlatform } from './zh-TW/personal-rag-knowledge-platform';
+import { buildCase as buildEventDesk } from './zh-TW/event-desk';
 import { buildCase as buildInventorySystemPlanning } from './zh-TW/inventory-system-planning';
 
 /** 產生一個案例的函式。 */
@@ -20,6 +21,7 @@ const CASE_BUILDERS: Record<Locale, CaseBuilder[]> = {
     buildMemberMilestoneRewards,
     buildPersonalRagKnowledgePlatform,
     buildInventorySystemPlanning,
+    buildEventDesk,
   ],
   en: [],
 };

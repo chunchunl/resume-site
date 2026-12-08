@@ -4,6 +4,7 @@
  */
 import { formatNumber } from '../lib/format';
 import { rewardStatusLabel } from '../lib/status';
+import { eventDeskSummary, eventDeskTitle } from './cases/zh-TW/event-desk';
 import { ragSummary } from './cases/zh-TW/personal-rag-knowledge-platform';
 import type { Facts } from './facts';
 import { RESUME_DOWNLOAD } from './resume';
@@ -220,6 +221,7 @@ export function buildHome(facts: Facts, site: Site): HomeContent {
       },
     ],
     otherWork: [
+      { title: eventDeskTitle, description: eventDeskSummary, href: '/work/event-desk/' },
       {
         title: '個人 AI 知識平台（RAG）',
         description: ragSummary,
