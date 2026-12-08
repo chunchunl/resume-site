@@ -77,6 +77,8 @@ function isRadical(code: number): boolean {
 /** 把四位十六進位字碼的部首換成 NFKC 對應的一般漢字；不是部首或沒有對應時回傳 `null`。 */
 function unifiedHexOf(hex: string): string | null {
   const code = Number.parseInt(hex, 16);
+  // Linux 的 CJK 字型可能把履歷中的全形斜線寫成除法斜線；保留原稿的文字供搜尋。
+  if (code === 0x2215) return 'FF0F';
   if (!isRadical(code)) return null;
   const normalized = String.fromCharCode(code).normalize('NFKC');
   if (normalized.length !== 1 || normalized.charCodeAt(0) === code) return null;
